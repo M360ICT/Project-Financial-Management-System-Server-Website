@@ -1,0 +1,312 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@theme {
+    --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Roboto',
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ==========================================================================
+   PFMS Enterprise ERP Design Tokens
+   ========================================================================== */
+:root,
+html[data-theme='light'] {
+    --erp-primary: #24588b;
+    --erp-primary-hover: #1c4875;
+    --erp-primary-active: #173d64;
+    --erp-primary-subtle: #eaf1f8;
+    --erp-bg: #f5f7fa;
+    --erp-surface: #ffffff;
+    --erp-surface-subtle: #f8fafc;
+    --erp-text-primary: #202b3c;
+    --erp-text-secondary: #526176;
+    --erp-text-muted: #657184;
+    --erp-border: #dce2e9;
+    --erp-divider: #e9edf2;
+    --erp-table-header: #f0f3f7;
+    --erp-hover: #f5f8fc;
+    --erp-selected: #e8f0f9;
+    --erp-disabled: #f1f3f5;
+    --erp-danger: #a62d33;
+    --erp-danger-bg: #fcebec;
+}
+
+html[data-theme='midnight'] {
+    --erp-primary: #5b9bd5;
+    --erp-primary-hover: #73ade0;
+    --erp-primary-active: #4787c2;
+    --erp-primary-subtle: #1b2a3d;
+    --erp-bg: #0f141c;
+    --erp-surface: #161d27;
+    --erp-surface-subtle: #1c2431;
+    --erp-text-primary: #e6ecf5;
+    --erp-text-secondary: #a8b5c8;
+    --erp-text-muted: #7f8ea3;
+    --erp-border: #2a3444;
+    --erp-divider: #222b38;
+    --erp-table-header: #1b232f;
+    --erp-hover: #1f2937;
+    --erp-selected: #1c2d42;
+    --erp-disabled: #1a2029;
+    --erp-danger: #f87171;
+    --erp-danger-bg: #3b1c20;
+    color-scheme: dark;
+}
+
+html[data-theme='emerald'] {
+    --erp-primary: #1b6b50;
+    --erp-primary-hover: #155640;
+    --erp-primary-active: #104432;
+    --erp-primary-subtle: #e7f4ef;
+    --erp-bg: #f4f8f6;
+    --erp-surface: #ffffff;
+    --erp-surface-subtle: #f7faf8;
+    --erp-text-primary: #1c2d27;
+    --erp-text-secondary: #4a6158;
+    --erp-text-muted: #62786f;
+    --erp-border: #d5e2dc;
+    --erp-divider: #e4ede9;
+    --erp-table-header: #edf3f0;
+    --erp-hover: #f2f8f5;
+    --erp-selected: #e5f3ec;
+    --erp-disabled: #eef2f0;
+    --erp-danger: #a62d33;
+    --erp-danger-bg: #fcebec;
+}
+
+html[data-theme='indigo'] {
+    --erp-primary: #3949ab;
+    --erp-primary-hover: #2e3c91;
+    --erp-primary-active: #253078;
+    --erp-primary-subtle: #eceffb;
+    --erp-bg: #f5f6fa;
+    --erp-surface: #ffffff;
+    --erp-surface-subtle: #f8f9fc;
+    --erp-text-primary: #1f2438;
+    --erp-text-secondary: #515972;
+    --erp-text-muted: #677089;
+    --erp-border: #dadeea;
+    --erp-divider: #e7eaf3;
+    --erp-table-header: #eff1f8;
+    --erp-hover: #f4f6fc;
+    --erp-selected: #e8ecf9;
+    --erp-disabled: #f0f2f7;
+    --erp-danger: #a62d33;
+    --erp-danger-bg: #fcebec;
+}
+
+/* ==========================================================================
+   Reusable Enterprise ERP Component Primitives
+   ========================================================================== */
+.erp-panel {
+    background-color: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 6px;
+}
+
+.erp-modal {
+    background-color: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.erp-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 4px;
+    background-color: var(--erp-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 150ms ease;
+    cursor: pointer;
+}
+
+.erp-btn-primary:hover:not(:disabled) {
+    background-color: var(--erp-primary-hover);
+}
+
+.erp-btn-primary:active:not(:disabled) {
+    background-color: var(--erp-primary-active);
+}
+
+.erp-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.erp-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 4px;
+    border: 1px solid var(--erp-border);
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 150ms ease, border-color 150ms ease;
+    cursor: pointer;
+}
+
+.erp-btn-secondary:hover:not(:disabled) {
+    background-color: var(--erp-hover);
+}
+
+.erp-btn-compact {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.erp-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background-color: var(--erp-danger);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.erp-input,
+.erp-select {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid var(--erp-border);
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+    font-size: 13px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.erp-textarea {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--erp-border);
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+    font-size: 13px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.erp-input:focus,
+.erp-select:focus,
+.erp-textarea:focus {
+    outline: none;
+    border-color: var(--erp-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--erp-primary) 18%, transparent);
+}
+
+.erp-input:disabled,
+.erp-select:disabled {
+    background-color: var(--erp-disabled);
+    color: var(--erp-text-muted);
+    cursor: not-allowed;
+}
+
+.erp-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--erp-text-secondary);
+}
+
+.erp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.erp-table thead {
+    background-color: var(--erp-table-header);
+    border-bottom: 1px solid var(--erp-border);
+}
+
+.erp-th {
+    height: 40px;
+    padding: 0 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--erp-text-secondary);
+    white-space: nowrap;
+}
+
+.erp-td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--erp-divider);
+    color: var(--erp-text-primary);
+    vertical-align: middle;
+}
+
+.erp-table tbody tr:hover {
+    background-color: var(--erp-hover);
+}
+
+/* Midnight theme compatibility for Tailwind neutral utility classes */
+html[data-theme='midnight'] .bg-white {
+    background-color: var(--erp-surface) !important;
+}
+
+html[data-theme='midnight'] .bg-slate-50,
+html[data-theme='midnight'] .bg-slate-50\/70,
+html[data-theme='midnight'] .bg-slate-50\/80 {
+    background-color: var(--erp-surface-subtle) !important;
+}
+
+html[data-theme='midnight'] .text-slate-900,
+html[data-theme='midnight'] .text-slate-800 {
+    color: var(--erp-text-primary) !important;
+}
+
+html[data-theme='midnight'] .text-slate-700,
+html[data-theme='midnight'] .text-slate-600 {
+    color: var(--erp-text-secondary) !important;
+}
+
+html[data-theme='midnight'] .text-slate-500,
+html[data-theme='midnight'] .text-slate-400 {
+    color: var(--erp-text-muted) !important;
+}
+
+html[data-theme='midnight'] .border-slate-200,
+html[data-theme='midnight'] .border-slate-300,
+html[data-theme='midnight'] .border-slate-100,
+html[data-theme='midnight'] .divide-slate-200 > :not(:last-child),
+html[data-theme='midnight'] .divide-slate-100 > :not(:last-child) {
+    border-color: var(--erp-border) !important;
+}
+
+html[data-theme='midnight'] input,
+html[data-theme='midnight'] select,
+html[data-theme='midnight'] textarea {
+    background-color: var(--erp-surface-subtle);
+    color: var(--erp-text-primary);
+    border-color: var(--erp-border);
+}
