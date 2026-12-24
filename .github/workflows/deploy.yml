@@ -1,0 +1,93 @@
+name: Deploy PFMS to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, bcmath, zip
+          coverage: none
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+
+      - name: Build production frontend bundle
+        run: npm ci && npm run build
+
+      - name: Create Hostinger root .htaccess
+        run: |
+          cat << 'EOF' > .htaccess
+          <IfModule mod_rewrite.c>
+              RewriteEngine On
+              RewriteRule ^\.env - [F,L]
+              RewriteRule ^composer\.(json|lock)$ - [F,L]
+              RewriteCond %{REQUEST_URI} !^/public/
+              RewriteRule ^(.*)$ public/$1 [L]
+          </IfModule>
+          EOF
+
+      - name: Install sshpass & rsync
+        run: sudo apt-get update && sudo apt-get install -y sshpass rsync
+
+      - name: Sync application to Hostinger via SSH
+        env:
+          SSHPASS: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+          SSH_HOST: 82.25.124.150
+          SSH_PORT: 65002
+          SSH_USER: u196699850
+          DEPLOY_PATH: ${{ secrets.HOSTINGER_DEPLOY_PATH }}
+        run: |
+          TARGET_DIR="${DEPLOY_PATH:-public_html}"
+          sshpass -e ssh -o StrictHostKeyChecking=no -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "mkdir -p $TARGET_DIR"
+          sshpass -e rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='storage/' \
+            --exclude='bootstrap/cache/*.php' \
+            -e "ssh -o StrictHostKeyChecking=no -p $SSH_PORT" \
+            ./ "$SSH_USER@$SSH_HOST:$TARGET_DIR/"
+
+      - name: Run post-deploy Artisan commands
+        env:
+          SSHPASS: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+          SSH_HOST: 82.25.124.150
+          SSH_PORT: 65002
+          SSH_USER: u196699850
+          DEPLOY_PATH: ${{ secrets.HOSTINGER_DEPLOY_PATH }}
+        run: |
+          TARGET_DIR="${DEPLOY_PATH:-public_html}"
+          sshpass -e ssh -o StrictHostKeyChecking=no -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+            cd $TARGET_DIR &&
+            mkdir -p storage/app/private storage/logs storage/framework/sessions storage/framework/views storage/framework/cache/data &&
+            if [ -f .env ]; then
+              php artisan migrate --force &&
+              php artisan optimize:clear &&
+              php artisan config:cache &&
+              php artisan route:cache &&
+              php artisan view:cache
+            else
+              echo 'WARNING: .env not found yet on Hostinger; skipping migrate/cache.'
+            fi
+          "
