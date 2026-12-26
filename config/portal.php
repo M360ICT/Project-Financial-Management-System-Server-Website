@@ -8,8 +8,9 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'name' => 'Project Financial Management System',
-    'short_name' => 'PFMS',
+    'name' => env('PORTAL_NAME', 'M/S. MOHIUDDIN AHMED & CO.'),
+    'short_name' => env('PORTAL_SHORT_NAME', 'MACO'),
+    'subtitle' => 'Project Financial Management System',
     'version' => '1.1.0',
     'phase' => 'Phase 5 — Enterprise Complete (V1.1)',
     'release_date' => '2026-12-23',

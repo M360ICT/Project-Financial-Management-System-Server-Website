@@ -17,7 +17,7 @@
 </head>
 <body>
     <div class="header">
-        <p class="title">Project Financial Management System (PFMS)</p>
+        <p class="title">M/S. MOHIUDDIN AHMED &amp; CO. — Project Financial Management System</p>
         <p class="meta">Financial Summary Report &middot; Generated: {{ $generatedAt }} &middot; By: {{ $generatedBy }}</p>
     </div>
 

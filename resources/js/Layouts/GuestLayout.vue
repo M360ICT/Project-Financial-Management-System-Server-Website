@@ -16,10 +16,10 @@ const portal = computed(() => page.props.portal || {});
                     {{ portal.short_name || 'PFMS' }}
                 </div>
                 <h1 class="text-[20px] font-semibold tracking-tight text-[var(--erp-text-primary)]">
-                    {{ portal.name || 'Project Financial Management System' }}
+                    {{ portal.name || 'M/S. MOHIUDDIN AHMED & CO.' }}
                 </h1>
                 <p class="mt-1 text-[13px] text-[var(--erp-text-secondary)]">
-                    Enterprise Financial Operations Portal
+                    Project Financial Management System
                 </p>
             </div>
 

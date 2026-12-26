@@ -13,28 +13,22 @@ const submit = () => {
         onFinish: () => form.reset('password'),
     });
 };
-
-const fillCredentials = (email) => {
-    form.email = email;
-    form.password = 'Password@123';
-    form.clearErrors();
-};
 </script>
 
 <template>
     <GuestLayout>
         <Head title="Sign In" />
 
-        <div class="mb-6">
-            <h2 class="text-lg font-semibold text-slate-900">Sign in to your account</h2>
-            <p class="mt-1 text-sm text-slate-500">
-                Enter your portal credentials to continue as an Admin or Accountant.
+        <div class="mb-5">
+            <h2 class="text-[18px] font-semibold text-[var(--erp-text-primary)]">Sign in to your account</h2>
+            <p class="mt-1 text-[13px] text-[var(--erp-text-secondary)]">
+                Enter your authorized credentials to continue.
             </p>
         </div>
 
-        <form @submit.prevent="submit" class="space-y-4" novalidate>
+        <form @submit.prevent="submit" class="space-y-4">
             <div>
-                <label for="email" class="block text-sm font-medium text-slate-700">
+                <label for="email" class="erp-label">
                     Email address
                 </label>
                 <input
@@ -44,7 +38,7 @@ const fillCredentials = (email) => {
                     autocomplete="email"
                     required
                     autofocus
-                    placeholder="name@pfms.test"
+                    placeholder="name@company.com"
                     class="erp-input w-full"
                     :class="{ '!border-rose-500': form.errors.email }"
                 />
@@ -54,7 +48,7 @@ const fillCredentials = (email) => {
             </div>
 
             <div>
-                <label for="password" class="block text-sm font-medium text-slate-700">
+                <label for="password" class="erp-label">
                     Password
                 </label>
                 <input
@@ -73,11 +67,11 @@ const fillCredentials = (email) => {
             </div>
 
             <div class="flex items-center justify-between">
-                <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+                <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[var(--erp-text-secondary)]">
                     <input
                         v-model="form.remember"
                         type="checkbox"
-                        class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20"
+                        class="h-4 w-4 rounded border-slate-300 text-[var(--erp-primary)]"
                     />
                     <span>Keep me signed in</span>
                 </label>
@@ -92,34 +86,5 @@ const fillCredentials = (email) => {
                 <span v-else>Sign in</span>
             </button>
         </form>
-
-        <div class="mt-5 rounded-[4px] border border-[var(--erp-border)] bg-[var(--erp-surface-subtle)] p-3">
-            <p class="text-[12px] font-medium text-[var(--erp-text-secondary)]">
-                Seeded Portal Accounts (after database seeding)
-            </p>
-            <div class="mt-2 flex flex-wrap gap-1.5">
-                <button
-                    type="button"
-                    @click="fillCredentials('admin@pfms.test')"
-                    class="erp-btn-secondary erp-btn-compact"
-                >
-                    Admin Demo
-                </button>
-                <button
-                    type="button"
-                    @click="fillCredentials('accountant.one@pfms.test')"
-                    class="erp-btn-secondary erp-btn-compact"
-                >
-                    Accountant 1
-                </button>
-                <button
-                    type="button"
-                    @click="fillCredentials('accountant.two@pfms.test')"
-                    class="erp-btn-secondary erp-btn-compact"
-                >
-                    Accountant 2
-                </button>
-            </div>
-        </div>
     </GuestLayout>
 </template>
